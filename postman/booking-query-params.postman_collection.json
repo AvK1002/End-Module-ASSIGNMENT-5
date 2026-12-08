@@ -1,0 +1,58 @@
+{
+  "info": {
+    "_postman_id": "d45a4a1e-8b0d-4a91-a55a-5a5a5a5a0005",
+    "name": "Module-End Assignment 5 - Practical 3",
+    "description": "Retrieve booking IDs by firstname and lastname query parameters.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "GET booking IDs by guest name",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://restful-booker.herokuapp.com/booking?firstname=Mary&lastname=Ericssson",
+          "protocol": "https",
+          "host": [
+            "restful-booker",
+            "herokuapp",
+            "com"
+          ],
+          "path": [
+            "booking"
+          ],
+          "query": [
+            {
+              "key": "firstname",
+              "value": "Mary"
+            },
+            {
+              "key": "lastname",
+              "value": "Ericssson"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test('Response is an array of booking ID objects', function () {",
+              "    const body = pm.response.json();",
+              "    pm.expect(body).to.be.an('array');",
+              "    body.forEach(item => pm.expect(item).to.have.property('bookingid'));",
+              "});",
+              "console.log('Retrieved booking IDs:', pm.response.json().map(item => item.bookingid));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
