@@ -9,8 +9,6 @@ Module_End_Assignment_5/
 ├── .github/
 │   └── workflows/
 │       └── playwright.yml
-├── docs/
-│   └── Q1-Q5-evidence-guide.md
 ├── postman/
 │   └── booking-query-params.postman_collection.json
 ├── tests/
