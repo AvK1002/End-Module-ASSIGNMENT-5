@@ -52,6 +52,15 @@ npx playwright test tests/network-mocking.spec.js
 
 The test intercepts `**/api/v1/fruits`, returns the two specified mock records with HTTP 200 and JSON content type, validates the intercepted API response and checks that both names are visible.
 
+### Terminal Screenshot
+
+<img width="940" height="762" alt="image" src="https://github.com/user-attachments/assets/3eabe1e5-1e8b-406c-9d31-f87aebd272a7" />
+
+### Report Screenshot
+
+<img width="940" height="598" alt="image" src="https://github.com/user-attachments/assets/1de4c63a-210a-43ce-ae29-c5c36a913650" />
+
+
 ## Practical 2 – API Request Chaining
 
 Set credentials in the current PowerShell terminal:
@@ -71,6 +80,17 @@ The test creates the booking, extracts its ID, retrieves and validates the booki
 
 The credentials are read from environment variables and are not stored in the test source.
 
+### Terminal Screenshot
+
+<img width="940" height="812" alt="image" src="https://github.com/user-attachments/assets/6f626ee0-3b2b-4c1f-92a3-26695224ee2f" />
+
+### Report Screenshot
+
+<img width="940" height="565" alt="image" src="https://github.com/user-attachments/assets/5ec5cdd2-e5e8-46f7-b5b5-f1acce5d625b" />
+<img width="940" height="615" alt="image" src="https://github.com/user-attachments/assets/6cc9867c-2dc2-4f29-b24d-d2b212ddaade" />
+<img width="940" height="597" alt="image" src="https://github.com/user-attachments/assets/93ec4c90-eb36-4b8d-b4c6-f3ad94e2a087" />
+
+
 ## Practical 3 – Postman Query Parameters
 
 Import this collection into Postman:
@@ -85,6 +105,11 @@ The GET request uses:
 
 Send the request and inspect the response array. The collection includes basic response assertions and logs the returned booking IDs. The service's data can change, so the matching result may vary over time.
 
+### Postman Screenshot
+
+<img width="940" height="534" alt="image" src="https://github.com/user-attachments/assets/b94ad7fb-93a0-41c7-a03b-1598f84cdc9a" />
+
+
 ## Practical 4 – TypeScript + Faker
 
 ```powershell
@@ -92,6 +117,11 @@ npx playwright test tests/api-query-faker.spec.ts
 ```
 
 `utils/APIHelper.ts` generates a random first name, last name and price between 1,000 and 10,000. The test creates a booking, validates its response, retrieves booking IDs using the generated names as query parameters and confirms that the created ID is present.
+
+### Terminal Screenshot
+
+<img width="940" height="571" alt="image" src="https://github.com/user-attachments/assets/e79294a2-ac71-4dc7-9b19-b49ffe6001c8" />
+
 
 ## Run all Playwright tests
 
@@ -121,13 +151,3 @@ Settings → Secrets and variables → Actions → New repository secret
 
 The workflow installs dependencies and Chromium, runs the UI and API tests, and uploads the HTML report and test results as artifacts.
 
-## Q1–Q5 submission evidence
-
-Follow `docs/Q1-Q5-evidence-guide.md` to collect the Postman screenshot, test screenshots, HTML report, GitHub Actions run, AI prompt/review/correction and a genuine failure/fix/rerun record.
-
-## Notes
-
-- The PDF specifies the Practical 2 booking dates as 2026-01-10 and 2026-01-15. Those exact values are retained in that exercise.
-- Practical 4 uses fresh generated names and dates in 2027 to avoid using a past booking date for newly created test data.
-- The Restful Booker public demo service is shared and may occasionally be unavailable or rate-limited. A failed request caused by service downtime should be investigated separately from an assertion or test-code failure.
-- Do not commit credentials, `node_modules`, test results or generated reports.
